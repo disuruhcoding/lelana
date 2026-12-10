@@ -273,12 +273,20 @@
     ];
   }
 
+  /** Foto asli destinasi (lihat foto.js). Jika gagal dimuat, ilustrasi tetap tampil. */
+  function fotoLayer(d) {
+    const f = (window.FOTO || {})[d.id];
+    if (!f) return "";
+    return `<div class="layer photo" style="--depth:.3;z-index:5"><img src="${f.src}" alt="Foto ${d.nama}" loading="lazy" decoding="async"
+      onload="this.parentNode.classList.add('ready')" onerror="this.parentNode.remove()"></div>`;
+  }
+
   /** Bangun elemen pemandangan berlapis di dalam `el` */
   function render(el, d) {
     el.classList.add("scene");
     el.innerHTML = layers(d).map((l, i) =>
       `<div class="layer" style="--depth:${l.depth};z-index:${i}">${l.html.replace(/id="k(\w)"/g, `id="${d.id}-$1"`).replace(/url\(#k(\w)\)/g, `url(#${d.id}-$1)`)}</div>`).join("") +
-      `<div class="glare"></div>`;
+      fotoLayer(d) + `<div class="glare"></div>`;
     return el;
   }
 

@@ -5,6 +5,11 @@
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const D = window.DESTINASI, KOTA = window.KOTA;
+  const FOTO = window.FOTO || {};
+  const esc = (t) => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+  // Kredit singkat (teks) dan lengkap (dengan tautan ke sumber & lisensi)
+  const kreditPendek = (f) => `© ${esc(f.oleh)} · ${esc(f.lisensi)}`;
+  const kreditLengkap = (f) => `Foto: <a href="${f.sumber}" target="_blank" rel="noopener">${esc(f.judul)}</a> © ${esc(f.oleh)} · <a href="${f.lisensiUrl}" target="_blank" rel="noopener">${esc(f.lisensi)}</a> · Wikimedia Commons`;
   const KAT = { Pantai: "Pantai & pulau", Alam: "Gunung & alam", Budaya: "Budaya & kota" };
   const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
   const store = {
@@ -62,7 +67,7 @@
           <div class="art"></div>
           <div class="card-top"><span class="chip ${k != null ? "dist" : ""}">${k != null ? km(k) + " km" : KAT[d.kat]}</span>
             <button class="heart ${state.saved.has(d.id) ? "on" : ""}" aria-label="Simpan ${d.nama}" aria-pressed="${state.saved.has(d.id)}">${state.saved.has(d.id) ? "♥" : "♡"}</button></div>
-          <div class="card-info"><h3>${d.nama}</h3><p>${d.lokasi}</p><div class="tags">${d.tag.map(t => `<span>${t}</span>`).join("")}</div></div>
+          <div class="card-info"><h3>${d.nama}</h3><p>${d.lokasi}</p><div class="tags">${d.tag.map(t => `<span>${t}</span>`).join("")}</div>${FOTO[d.id] ? `<small class="credit">${kreditPendek(FOTO[d.id])}</small>` : ""}</div>
         </div>`;
       LelanaArt.render($(".art", el), d);
       grid.appendChild(el);
@@ -132,6 +137,11 @@
     showDialog();
   });
 
+  /* ---------- KREDIT FOTO (footer) ---------- */
+  const kl = $("#kredit-list");
+  if (kl) kl.innerHTML = [...D.map(d => [d.nama, FOTO[d.id]]), ["Beranda — Pura Ulun Danu Bratan, Bali", FOTO.hero]]
+    .filter(([, f]) => f).map(([n, f]) => `<li><b>${esc(n)}</b> — ${kreditLengkap(f)}</li>`).join("");
+
   /* ---------- DIALOG DETAIL ---------- */
   const dlg = $("#detail");
   function showDialog() { if (!dlg.open) dlg.showModal(); dlg.scrollTop = 0; }
@@ -142,7 +152,7 @@
     const k = state.user ? jarak(state.user, d) : null, saved = state.saved.has(d.id);
     const maps = `https://www.google.com/maps/dir/?api=1&destination=${d.lat},${d.lon}` + (state.user ? `&origin=${state.user.lat},${state.user.lon}` : "");
     $("#detail-content").innerHTML = `<div class="detail">
-      <div class="detail-art"><span class="chip">${KAT[d.kat]}</span><div class="art"></div></div>
+      <div class="detail-art"><span class="chip">${KAT[d.kat]}</span><div class="art"></div>${FOTO[d.id] ? `<p class="photo-credit">${kreditLengkap(FOTO[d.id])}</p>` : ""}</div>
       <div class="detail-body">
         <div class="eyebrow green">${d.tag.join(" · ").toUpperCase()}</div>
         <h3>${d.nama}</h3><p class="loc">${d.lokasi}</p>
