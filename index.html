@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Lelana: inspirasi perjalanan untuk menjelajahi alam dan budaya Nusantara, dengan rekomendasi destinasi terdekat dari lokasimu.">
+  <meta name="theme-color" content="#13241d">
+  <title>Lelana — Pergi sebentar, pulang dengan cerita</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="progress" id="progress"></div>
+
+<header id="top">
+  <a class="brand" href="#">lelana<span></span></a>
+  <nav aria-label="Navigasi utama">
+    <a href="#dekat">Dekat denganmu</a>
+    <a href="#destinasi">Jelajahi</a>
+    <a href="#catatan">Catatan perjalanan</a>
+  </nav>
+  <button class="saved" id="saved" aria-label="Lihat destinasi tersimpan">♡ <span>Simpanan</span> <b id="count">0</b></button>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero" id="hero">
+    <div class="hero-media" data-parallax>
+      <img class="hero-img" src="https://images.unsplash.com/photo-1537996194471-e657df975ab4?auto=format&fit=crop&w=2200&q=85" alt="Pura di tepi danau dengan latar pegunungan Bali">
+    </div>
+    <div class="hero-shade"></div>
+    <div class="hero-copy">
+      <div class="eyebrow reveal-up">INDONESIA, SELALU PUNYA CERITA</div>
+      <h1 class="split"><span><span>Pergi sebentar.</span></span><span><span>Pulang dengan <em>cerita.</em></span></span></h1>
+      <p class="reveal-up d2">Dari jalan kecil di desa hingga birunya ujung samudra.<br>Temukan tempat yang membuatmu ingin berangkat.</p>
+      <div class="hero-actions reveal-up d3">
+        <a class="button magnetic" href="#destinasi">Temukan perjalananmu <span>↗</span></a>
+        <button class="button ghost magnetic" data-locate>◎ &nbsp;Cari yang dekat denganku</button>
+      </div>
+    </div>
+    <div class="hero-bottom"><span>↓ &nbsp; GULIR UNTUK MENJELAJAH</span><span>01 / BALI &nbsp; • &nbsp; PULAU DEWATA</span></div>
+  </section>
+
+  <!-- PITA BERJALAN -->
+  <div class="ticker" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
+
+  <!-- DEKAT DENGANMU: globe + geolocation -->
+  <section class="near" id="dekat">
+    <div class="near-globe reveal">
+      <canvas id="globe" aria-label="Globe interaktif berisi destinasi Lelana. Seret untuk memutar." role="img"></canvas>
+      <div class="globe-ui">
+        <button id="zoom-in" aria-label="Perbesar">+</button>
+        <button id="zoom-out" aria-label="Perkecil">−</button>
+        <button id="zoom-home" aria-label="Kembali ke Indonesia">⌂</button>
+      </div>
+      <div class="legend"><span><i style="--c:#2bb3b1"></i>Pantai & pulau</span><span><i style="--c:#7fbf6a"></i>Gunung & alam</span><span><i style="--c:#f0a03c"></i>Budaya & kota</span></div>
+      <p class="globe-hint">Seret untuk memutar · klik titik untuk detail</p>
+    </div>
+
+    <div class="near-panel">
+      <div class="eyebrow light reveal">REKOMENDASI DARI TEMPATMU BERDIRI</div>
+      <h2 class="reveal">Yang terdekat,<br>kadang yang <em>terindah.</em></h2>
+      <p class="reveal muted-light">Izinkan Lelana membaca lokasimu, dan kami urutkan destinasi dari yang paling mudah dijangkau. Lokasi hanya diproses di perangkatmu tidak dikirim ke mana pun.</p>
+
+      <div class="locate-box reveal">
+        <button class="button sun" id="locate" data-locate>◎ &nbsp;Gunakan lokasiku</button>
+        <span class="or">atau</span>
+        <label class="select"><span class="sr">Pilih kota asal</span>
+          <select id="city"><option value="">Pilih kota asal…</option></select>
+        </label>
+      </div>
+      <div class="status" id="status" aria-live="polite"></div>
+
+      <div class="radius reveal" id="radius-wrap">
+        <div class="radius-top"><span>Jarak maksimal</span><b id="radius-val">1.500 km</b></div>
+        <input type="range" id="radius" min="100" max="4000" step="50" value="1500" aria-label="Jarak maksimal">
+        <div class="radius-scale"><span>Sehari jalan</span><span>Akhir pekan</span><span>Libur panjang</span></div>
+      </div>
+
+      <ol class="near-list" id="near-list"></ol>
+    </div>
+  </section>
+
+  <!-- JELAJAHI -->
+  <section class="explore" id="destinasi">
+    <div class="section-top">
+      <div><div class="eyebrow green reveal">KE MANA KITA HARI INI?</div><h2 class="reveal">Ikuti rasa ingin tahumu.</h2></div>
+      <p class="reveal">Tak harus jauh. Tak harus terburu-buru.<br>Perjalanan yang berkesan dimulai dari rasa penasaran.</p>
+    </div>
+    <div class="toolbar">
+      <div class="filters" role="group" aria-label="Kategori destinasi">
+        <button class="active" data-filter="Semua">Semua destinasi</button>
+        <button data-filter="Pantai">Pantai & pulau</button>
+        <button data-filter="Alam">Gunung & alam</button>
+        <button data-filter="Budaya">Budaya & kota</button>
+        <span class="pill-bg" aria-hidden="true"></span>
+      </div>
+      <div class="tools-right">
+        <label class="select small"><span class="sr">Urutkan</span>
+          <select id="sort"><option value="pilihan">Pilihan Lelana</option><option value="dekat" disabled>Terdekat dariku</option><option value="nama">Nama A–Z</option></select>
+        </label>
+        <label class="search"><span>⌕</span><input id="search" placeholder="Cari tempat atau suasana…" aria-label="Cari destinasi"></label>
+      </div>
+    </div>
+    <div class="result-line"><span id="result">Memuat destinasi…</span><span>PILIHAN LELANA ↙</span></div>
+    <div class="grid" id="grid"></div>
+    <p class="empty" id="empty" hidden>Belum ada destinasi yang cocok. Coba kata lain atau kategori Semua.</p>
+  </section>
+
+  <!-- CATATAN -->
+  <section class="note" id="catatan">
+    <div class="note-art reveal">
+      <div class="spinner3d"><span>✳</span></div>
+      <svg class="ring" viewBox="0 0 200 200" aria-hidden="true"><defs><path id="circle" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+        <text><textPath href="#circle">LESS RUSH · MORE WONDER · LESS RUSH · MORE WONDER ·</textPath></text></svg>
+    </div>
+    <div>
+      <div class="eyebrow green reveal">CATATAN UNTUK CALON PEJALAN</div>
+      <h2 class="reveal">Perjalanan yang baik<br>meninggalkan kesan.<br><em>Bukan sampah.</em></h2>
+      <p class="reveal">Bawa botol minum sendiri, hormati kebiasaan setempat, dan beri ruang untuk bertemu warga lokal. Hal-hal kecil membuat perjalanan lebih berarti.</p>
+      <ul class="pledges reveal">
+        <li><b>01</b> Bawa pulang sampahmu</li>
+        <li><b>02</b> Belanja di warung lokal</li>
+        <li><b>03</b> Minta izin sebelum memotret</li>
+      </ul>
+      <a class="link" href="#destinasi">Mulai dari satu tempat &nbsp; ↗</a>
+    </div>
+  </section>
+
+  <section class="closing">
+    <span class="reveal">MASIH BANYAK YANG BELUM KITA TEMUI.</span>
+    <h2 class="reveal">Cerita berikutnya, <em>ke mana?</em></h2>
+    <a href="#dekat" class="button sun magnetic reveal">Ayo, jelajahi lagi ↗</a>
+  </section>
+</main>
+
+<footer>
+  <a class="brand" href="#">lelana<span>✳</span></a>
+  <p>Ruang kecil untuk rasa ingin tahu yang besar.</p>
+  <small>© 2026 Lelana · Katalog inspirasi perjalanan · Peta: Natural Earth · Cuaca: Open-Meteo</small>
+</footer>
+
+<dialog id="detail"><button class="close" aria-label="Tutup">×</button><div id="detail-content"></div></dialog>
+<div id="toast" role="status"></div>
+
+<script src="data.js"></script>
+<script src="land.js"></script>
+<script src="art.js"></script>
+<script src="globe.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
